@@ -1,0 +1,7 @@
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: ecommerce-dev
+  labels:
+    name: ecommerce-dev
+    

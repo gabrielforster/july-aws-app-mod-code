@@ -1,0 +1,49 @@
+apiVersion: skaffold/v3
+kind: Config
+metadata:
+  name: orders
+build:
+  tagPolicy:
+    sha256: {}    
+  artifacts:
+  - image: orders
+    docker:
+      dockerfile: Dockerfile  
+test:
+  - image: orders
+    custom:
+      - command: mvn test  
+manifests:
+  kustomize:
+    paths: 
+    - ../../infra/microservices/kustomize/overlays/orders/dev
+deploy:
+  kubectl: {}    
+portForward:
+  - resourceType: service
+    resourceName: orders
+    namespace: ecommerce-dev
+    port: 4000            
+
+profiles: 
+  - name: orders-sandbox-profile
+    activation:
+      - kubeContext: sandbox
+    build:
+      tagPolicy:
+        sha256: {}   
+      artifacts:
+      - image: 664516108263.dkr.ecr.us-east-1.amazonaws.com/orders
+        docker:
+          dockerfile: Dockerfile     
+    manifests:
+      kustomize:
+        paths: 
+        - ../../infra/microservices/kustomize/overlays/orders/sandbox       
+    deploy:
+      kubectl: {}
+    portForward:
+    - resourceType: service
+      resourceName: orders
+      namespace: ecommerce-sandbox
+      port: 4000      

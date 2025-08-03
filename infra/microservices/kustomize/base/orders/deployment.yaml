@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+  labels:
+    app: orders
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders
+      version: v1
+  template:
+    metadata:
+      labels:        
+        app: orders
+        version: v1
+    spec:
+      serviceAccountName: orders-sa
+      containers:
+      - name: orders
+        image: orders
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: appport
+          containerPort: 4000
+          protocol: TCP

@@ -1,0 +1,6 @@
+flask
+flask-cors
+gunicorn
+requests
+boto3
+pymysql

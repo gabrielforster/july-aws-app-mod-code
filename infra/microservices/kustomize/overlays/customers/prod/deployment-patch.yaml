@@ -1,0 +1,13 @@
+- op: replace 
+  path: /spec/template/spec/containers/0/image 
+  value: 664516108263.dkr.ecr.us-east-1.amazonaws.com/customers:latest
+
+- op: add 
+  path: /spec/template/spec/containers/0/resources
+  value:
+    requests:
+      memory: "1024Mi"
+      cpu: "1500m"
+    limits:
+      memory: "2048Mi"
+      cpu: "2000m"

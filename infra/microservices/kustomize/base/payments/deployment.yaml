@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments
+  labels:
+    app: payments
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payments
+      version: v1
+  template:
+    metadata:
+      labels:        
+        app: payments
+        version: v1
+    spec:
+      serviceAccountName: payments-sa
+      containers:
+      - name: payments
+        image: payments
+        ports:
+        - name: appport
+          containerPort: 5000
+          protocol: TCP

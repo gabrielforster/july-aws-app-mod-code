@@ -1,0 +1,11 @@
+project_id = "appmod-ecommerce-legacy"
+aws_region = "us-east-1"
+is_graviton = false
+bucket_id = "appmod-ecommerce-legacy-app-bucket-w5rp4m03"
+bucket_arn = "arn:aws:s3:::appmod-ecommerce-legacy-app-bucket-w5rp4m03"
+vpc_id = "vpc-06cd0664452cc5642"
+ec2_security_group = "sg-031c38c92b247ef5f"
+ec2_private_subnet = "subnet-030eae9b0032845c1"
+iam_ec2_inst_profile = "appmod-ecommerce-legacy-ec2-ecommerce-inst-profile"
+sm_secret_name = "appmod-ecommerce-legacy-ecommerce-db-credentials"
+alb_arn = "arn:aws:elasticloadbalancing:us-east-1:664516108263:loadbalancer/app/appmod-ecommerce-legacy-app-lb/adec4a0d8bdba55f"

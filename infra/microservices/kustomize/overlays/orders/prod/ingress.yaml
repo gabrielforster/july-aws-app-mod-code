@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: http-orders-ingress-external
+  labels:
+    app: orders
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/group.name: ecommerce-prod-lb-group
+    alb.ingress.kubernetes.io/group.order: '1'    
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /orders/health
+    alb.ingress.kubernetes.io/healthcheck-port: 4000
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: 10
+    alb.ingress.kubernetes.io/healthcheck-timeout-seconds: 5
+    alb.ingress.kubernetes.io/healthy-threshold-count: 2
+    alb.ingress.kubernetes.io/unhealthy-threshold-count: 2
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /orders
+            pathType: Prefix
+            backend:
+              service:
+                name: orders
+                port:
+                  number: 4000

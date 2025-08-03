@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipments
+  labels:
+    app: shipments
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shipments
+      version: v1
+  template:
+    metadata:
+      labels:        
+        app: shipments
+        version: v1
+    spec:
+      serviceAccountName: shipments-sa
+      containers:
+      - name: shipments
+        image: shipments
+        tty: true
+        stdin: true        
+        ports:
+        - name: appport
+          containerPort: 6000
+          protocol: TCP

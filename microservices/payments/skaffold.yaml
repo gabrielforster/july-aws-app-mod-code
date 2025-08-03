@@ -1,0 +1,49 @@
+apiVersion: skaffold/v3
+kind: Config
+metadata:
+  name: payments
+build:
+  tagPolicy:
+    sha256: {}    
+  artifacts:
+  - image: payments
+    docker:
+      dockerfile: Dockerfile  
+test:
+  - image: payments
+    custom:
+      - command: mvn test
+manifests:
+  kustomize:
+    paths: 
+    - ../../infra/microservices/kustomize/overlays/payments/dev
+deploy:
+  kubectl: {}    
+portForward:
+  - resourceType: service
+    resourceName: payments
+    namespace: ecommerce-dev
+    port: 5000         
+  
+profiles: 
+  - name: payments-sandbox-profile
+    activation:
+      - kubeContext: sandbox
+    build:
+      tagPolicy:
+        sha256: {}   
+      artifacts:
+      - image: 664516108263.dkr.ecr.us-east-1.amazonaws.com/payments
+        docker:
+          dockerfile: Dockerfile
+    manifests:
+      kustomize:
+        paths:
+        - ../../infra/microservices/kustomize/overlays/payments/sandbox
+    deploy:
+      kubectl: {}
+    portForward:
+    - resourceType: service
+      resourceName: payments
+      namespace: ecommerce-sandbox
+      port: 5000      

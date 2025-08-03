@@ -1,0 +1,11 @@
+project_id = "@PROJECT_ID@"
+aws_region = "@AWS_REGION@"
+is_graviton = @IS_GRAVITON@
+bucket_id = "@BUCKET_ID@"
+bucket_arn = "@BUCKET_ARN@"
+vpc_id = "@VPC_ID@"
+ec2_security_group = "@EC2_SG@"
+ec2_private_subnet = "@EC2_PRIVATE_SUB@"
+iam_ec2_inst_profile = "@IAM_INST_PROFILE@"
+sm_secret_name = "@SM_SECRET_NAME@"
+alb_arn = "@ALB_ARN@"

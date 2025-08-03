@@ -1,0 +1,50 @@
+apiVersion: skaffold/v3
+kind: Config
+metadata:
+  name: customers
+build:
+  tagPolicy:
+    sha256: {}    
+  artifacts:
+  - image: customers
+    docker:
+      dockerfile: Dockerfile
+test:
+  - image: customers
+    custom:
+      - command: yarn test
+manifests:
+  kustomize:
+    paths: 
+    - ../../infra/microservices/kustomize/overlays/customers/dev
+deploy:
+  kubectl: {}     
+portForward:
+- resourceType: service
+  resourceName: customers
+  namespace: ecommerce-dev
+  port: 3000    
+  
+profiles: 
+  - name: customers-sandbox-profile
+    activation:
+      - kubeContext: sandbox
+    build:
+      tagPolicy:
+        sha256: {}   
+      artifacts:
+      - image: 664516108263.dkr.ecr.us-east-1.amazonaws.com/customers
+        docker:
+          dockerfile: Dockerfile   
+    manifests:
+      kustomize:
+        paths: 
+        - ../../infra/microservices/kustomize/overlays/customers/sandbox       
+    deploy:
+      kubectl: {}
+    portForward:
+    - resourceType: service
+      resourceName: customers
+      namespace: ecommerce-sandbox
+      port: 3000   
+  

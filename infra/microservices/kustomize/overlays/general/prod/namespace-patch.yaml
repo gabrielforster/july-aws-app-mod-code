@@ -1,0 +1,7 @@
+- op: replace 
+  path: /metadata/name
+  value: ecommerce-prod
+
+- op: replace 
+  path: /metadata/labels/name
+  value: ecommerce-prod

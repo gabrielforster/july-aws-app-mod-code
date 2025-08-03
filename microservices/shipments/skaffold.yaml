@@ -1,0 +1,54 @@
+apiVersion: skaffold/v3
+kind: Config
+metadata:
+  name: shipments
+build:
+  tagPolicy:
+    sha256: {}    
+  artifacts:
+  - image: shipments
+    docker:
+      dockerfile: Dockerfile
+test:
+  - image: shipments
+    custom:
+      - command: ./run-unit-tests.sh
+        timeoutSeconds: 480
+        dependencies:
+          paths:
+          -  "run-unit-tests.sh"     
+manifests:
+  kustomize:
+    paths:
+    - ../../infra/microservices/kustomize/overlays/shipments/dev
+deploy:
+  kubectl: {}        
+portForward:
+  - resourceType: service
+    resourceName: shipments
+    namespace: ecommerce-dev
+    port: 6000          
+  
+profiles: 
+  - name: shipments-sandbox-profile
+    activation:
+      - kubeContext: sandbox
+    build:
+      tagPolicy:
+        sha256: {}   
+      artifacts:
+      - image: 664516108263.dkr.ecr.us-east-1.amazonaws.com/shipments
+        docker:
+          dockerfile: Dockerfile   
+    manifests:
+      kustomize:
+        paths:
+        - ../../infra/microservices/kustomize/overlays/shipments/sandbox
+    deploy:
+      kubectl: {}        
+    portForward:
+    - resourceType: service
+      resourceName: shipments
+      namespace: ecommerce-sandbox
+      port: 6000
+  
